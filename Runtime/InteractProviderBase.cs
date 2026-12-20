@@ -87,6 +87,18 @@ namespace TW.Interaction
 			OnTargetChanged?.Invoke(new InteractActivityEvent() { user = _operator, interactable = _target });
 		}
 
+		public void SetTarget(IInteractable interactable)
+		{
+			if (_target == interactable)
+			{
+				return;
+			}
+
+			_target = interactable;
+			_targetGameObject = _target?.transform.gameObject;
+			OnTargetChanged?.Invoke(new InteractActivityEvent() { user = _operator, interactable = _target });
+		}
+
 		public void ClearTarget()
 		{
 			if (_target == null)

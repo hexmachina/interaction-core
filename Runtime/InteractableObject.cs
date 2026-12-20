@@ -10,8 +10,9 @@ namespace TW.Interaction
 	{
 		[SerializeField] private LocalizedString _title;
 		[SerializeField] private List<InteractableActivity> _activities = new();
+		[Header("Ownership")]
 		[SerializeField] private InteractOperator _bidder;
-		[SerializeField] private bool _isAcquirable = true;
+		[SerializeField] private bool _isAcquirable = false;
 		[SerializeField] private InteractOperator _acquirer;
 
 		public event EventHandler<InteractOperator> OnAcquirerChanged;
@@ -37,7 +38,11 @@ namespace TW.Interaction
 
 		public bool IsAvailable => _bidder == null && _acquirer == null;
 
-		public LocalizedString Title => _title;
+		public LocalizedString Title
+		{
+			get => _title;
+			set => _title = value;
+		}
 
 		public void SetAcquirer(InteractOperator acquirer)
 		{
