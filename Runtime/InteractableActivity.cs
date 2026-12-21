@@ -19,6 +19,9 @@ namespace TW.Interaction
 
 		public Transform Handle { get => _handle; set => _handle = value; }
 
+		public InteractStageInstruction StageInstruction => _stageInstruction;
+		public InteractAnimatorInstruction AnimatorInstruction => _animatorInstruction;
+
 		public LocalizedString Verb => _verb;
 
 		public void PerformInteract(InteractOperator interactOperator)

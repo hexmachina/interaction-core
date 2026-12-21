@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -19,6 +20,10 @@ namespace TW.Interaction
 
 		private InteractActivityEvent _currentTarget;
 		private InteractActivityEvent _releaseTarget;
+
+		private CancellationTokenSource _cancellationTokenSource;
+
+
 		public void StartInteract(InteractActivityEvent activityEvent)
 		{
 			IInteractable interactable = activityEvent.interactable;
@@ -39,7 +44,9 @@ namespace TW.Interaction
 			OnStarted.Invoke(activityEvent);
 			if (_performer)
 			{
-				_performer.Interacting(this, activityEvent);
+				_cancellationTokenSource = new CancellationTokenSource();
+				_performer.InteractAsync(this, activityEvent, _cancellationTokenSource.Token);
+				//_performer.Interacting(this, activityEvent);
 			}
 		}
 
@@ -76,6 +83,8 @@ namespace TW.Interaction
 			{
 				return;
 			}
+			_cancellationTokenSource.Cancel();
+
 			IInteractable interactable = _currentTarget.interactable;
 			if (interactable.Bidder == this)
 			{
@@ -98,6 +107,8 @@ namespace TW.Interaction
 			IsInteracting = false;
 			OnCompleted?.Invoke(_releaseTarget);
 			_releaseTarget = InteractActivityEvent.Empty();
+			_cancellationTokenSource.Dispose();
+			_cancellationTokenSource = null;
 		}
 	}
 }

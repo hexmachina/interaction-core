@@ -4,7 +4,7 @@ namespace TW.Interaction
 {
 	[CreateAssetMenu(menuName = "Data/Interaction/Interact Animator Instruction")]
 
-	class InteractAnimatorInstruction : ScriptableObject
+	public class InteractAnimatorInstruction : ScriptableObject
 	{
 		public enum FollowThrough
 		{
