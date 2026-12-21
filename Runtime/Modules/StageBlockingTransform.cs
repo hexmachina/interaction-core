@@ -11,7 +11,9 @@ namespace TW.Interaction
 		public override bool EvaluateStaging(Transform origin, float distance, out Vector3 output)
 		{
 			output = GetStagePosition(origin);
-			return true;
+
+			var heading = _stageTransform.position - origin.position;
+			return heading.magnitude <= distance;
 		}
 
 		public override void OnDrawGizmos(Transform origin, Color color)
