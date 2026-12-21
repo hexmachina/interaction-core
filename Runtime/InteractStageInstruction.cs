@@ -37,9 +37,9 @@ namespace TW.Interaction
 			return stageDirection.GetStageDirection(origin, target);
 		}
 
-		public void OnDrawGizmos(Transform origin)
+		public void OnDrawGizmos(Transform origin, Color color)
 		{
-			_stageDestination.OnDrawGizmos(origin);
+			_stageDestination.OnDrawGizmos(origin, color);
 		}
 	}
 }

@@ -11,7 +11,7 @@ namespace TW.Interaction
 			return true;
 		}
 
-		public override void OnDrawGizmos(Transform origin)
+		public override void OnDrawGizmos(Transform origin, Color color)
 		{
 		}
 

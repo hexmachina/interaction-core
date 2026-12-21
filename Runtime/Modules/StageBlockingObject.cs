@@ -11,7 +11,7 @@ namespace TW.Interaction
 			return _object.EvaluateStaging(origin, distance, out output);
 		}
 
-		public override void OnDrawGizmos(Transform origin)
+		public override void OnDrawGizmos(Transform origin, Color color)
 		{
 			return;
 		}

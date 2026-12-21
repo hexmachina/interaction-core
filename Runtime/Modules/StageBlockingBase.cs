@@ -10,6 +10,6 @@ namespace TW.Interaction
 
 		public abstract bool EvaluateStaging(Transform origin, float distance, out Vector3 output);
 
-		public abstract void OnDrawGizmos(Transform origin);
+		public abstract void OnDrawGizmos(Transform origin, Color color);
 	}
 }

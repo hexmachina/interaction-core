@@ -111,5 +111,17 @@ namespace TW.Interaction
 			InteractActivityEvent activityEvent = new() { interactable = this, activity = Activities[index], user = interactOperator };
 			interactOperator.StartInteract(activityEvent);
 		}
+
+		private void OnDrawGizmosSelected()
+		{
+			if (!isActiveAndEnabled)
+			{
+				return;
+			}
+			foreach (var item in _activities)
+			{
+				item.StageInstruction.OnDrawGizmos(null, Color.red);
+			}
+		}
 	}
 }

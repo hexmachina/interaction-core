@@ -34,11 +34,23 @@ namespace TW.Interaction
 			return mag > distance;
 		}
 
-		public override void OnDrawGizmos(Transform origin)
+		public override void OnDrawGizmos(Transform origin, Color color)
 		{
 #if UNITY_EDITOR
-			Handles.color = Color.red;
+
+			Handles.color = color;
 			Handles.DrawWireDisc(_target.position, Vector3.up, radius);
+			if (origin == null)
+			{
+				return;
+			}
+			var pos = origin.position;
+			pos.y = _target.position.y;
+			var heading = _target.position - pos;
+
+			var staging = _target.position - (heading.normalized * radius);
+			Debug.DrawRay(staging, heading, color);
+			Debug.DrawRay(staging, Vector3.up, color);
 #endif
 		}
 
@@ -51,7 +63,7 @@ namespace TW.Interaction
 			{
 				return _target.position;
 			}
-			var staging = pos + (heading.normalized * radius);
+			var staging = _target.position - (heading.normalized * radius);
 
 			return staging;
 		}

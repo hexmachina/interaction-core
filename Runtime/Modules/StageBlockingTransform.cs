@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace TW.Interaction
 {
+	[System.Serializable]
 	public class StageBlockingTransform : StageBlockingBase
 	{
 		[SerializeField] private Transform _stageTransform;
@@ -13,17 +14,18 @@ namespace TW.Interaction
 			return true;
 		}
 
-		public override void OnDrawGizmos(Transform origin)
+		public override void OnDrawGizmos(Transform origin, Color color)
 		{
 #if UNITY_EDITOR
-			Gizmos.color = Color.red;
-			Vector3 pos = origin.TransformPoint(_offset);
+			if (origin == null && _stageTransform == null) return;
+			Vector3 pos = _offset;
+
 			if (_stageTransform)
 			{
 				pos = _stageTransform.TransformPoint(_offset);
 			}
 
-			Gizmos.color = Color.green;
+			Gizmos.color = color;
 			Gizmos.DrawRay(pos, Vector3.up * 0.5f);
 			Gizmos.DrawRay(pos - Vector3.right * 0.5f, Vector3.right);
 			Gizmos.DrawRay(pos - Vector3.forward * 0.5f, Vector3.forward);

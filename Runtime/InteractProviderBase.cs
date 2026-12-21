@@ -117,5 +117,10 @@ namespace TW.Interaction
 
 			onCompletedChanged.Invoke(true);
 		}
+
+		protected void CancelInteract()
+		{
+			_operator.CancelInteract();
+		}
 	}
 }

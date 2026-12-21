@@ -84,7 +84,8 @@ namespace TW.Interaction
 				return;
 			}
 			_cancellationTokenSource.Cancel();
-
+			_cancellationTokenSource.Dispose();
+			_cancellationTokenSource = null;
 			IInteractable interactable = _currentTarget.interactable;
 			if (interactable.Bidder == this)
 			{
