@@ -6,9 +6,9 @@ namespace TW.Interaction
 	public abstract class StageBlockingBase
 	{
 
-		public abstract Vector3 GetStagePosition(Transform origin, Vector3 target);
+		public abstract Vector3 GetStagePosition(Transform origin);
 
-		public abstract bool EvaluateStaging(Transform origin, Vector3 target, float distance, out Vector3 output);
+		public abstract bool EvaluateStaging(Transform origin, float distance, out Vector3 output);
 
 		public abstract void OnDrawGizmos(Transform origin);
 	}

@@ -5,9 +5,9 @@ namespace TW.Interaction
 	[System.Serializable]
 	public class StageBlockingNone : StageBlockingBase
 	{
-		public override bool EvaluateStaging(Transform origin, Vector3 target, float distance, out Vector3 output)
+		public override bool EvaluateStaging(Transform origin, float distance, out Vector3 output)
 		{
-			output = target;
+			output = GetStagePosition(origin);
 			return true;
 		}
 
@@ -15,9 +15,9 @@ namespace TW.Interaction
 		{
 		}
 
-		public override Vector3 GetStagePosition(Transform origin, Vector3 target)
+		public override Vector3 GetStagePosition(Transform origin)
 		{
-			return target;
+			return origin.transform.position;
 		}
 	}
 

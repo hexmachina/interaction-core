@@ -16,20 +16,16 @@ namespace TW.Interaction
 		public bool ExactPosition { get => _exactPosition; }
 		public float TurnThreshold { get => _turnThreshold; }
 
-		public virtual Vector3 GetStagingPosition(Transform origin, Vector3 target)
+		public virtual Vector3 GetStagingPosition(Transform origin)
 		{
-			if (_stageDestination != null)
-			{
-				return _stageDestination.GetStagePosition(origin, target);
-			}
-			return origin.position;
+			return _stageDestination != null ? _stageDestination.GetStagePosition(origin) : origin.position;
 		}
 
-		public bool EvaluateStaging(Transform origin, Vector3 target, float distance, out Vector3 output)
+		public bool EvaluateStaging(Transform origin, float distance, out Vector3 output)
 		{
 			if (_stageDestination != null)
 			{
-				var value = _stageDestination.EvaluateStaging(origin, target, distance, out output);
+				var value = _stageDestination.EvaluateStaging(origin, distance, out output);
 				return value;
 			}
 			output = origin.position;
@@ -39,6 +35,11 @@ namespace TW.Interaction
 		public Vector3 StagingDirection(Transform origin, Vector3 target)
 		{
 			return stageDirection.GetStageDirection(origin, target);
+		}
+
+		public void OnDrawGizmos(Transform origin)
+		{
+			_stageDestination.OnDrawGizmos(origin);
 		}
 	}
 }

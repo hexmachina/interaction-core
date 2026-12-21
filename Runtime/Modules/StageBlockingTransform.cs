@@ -5,11 +5,11 @@ namespace TW.Interaction
 	public class StageBlockingTransform : StageBlockingBase
 	{
 		[SerializeField] private Transform _stageTransform;
-		[SerializeField] private Vector3 offset;
+		[SerializeField] private Vector3 _offset;
 
-		public override bool EvaluateStaging(Transform origin, Vector3 target, float distance, out Vector3 output)
+		public override bool EvaluateStaging(Transform origin, float distance, out Vector3 output)
 		{
-			output = !_stageTransform ? origin.TransformPoint(offset) : _stageTransform.TransformPoint(offset);
+			output = GetStagePosition(origin);
 			return true;
 		}
 
@@ -17,10 +17,10 @@ namespace TW.Interaction
 		{
 #if UNITY_EDITOR
 			Gizmos.color = Color.red;
-			Vector3 pos = origin.TransformPoint(offset);
+			Vector3 pos = origin.TransformPoint(_offset);
 			if (_stageTransform)
 			{
-				pos = _stageTransform.TransformPoint(offset);
+				pos = _stageTransform.TransformPoint(_offset);
 			}
 
 			Gizmos.color = Color.green;
@@ -30,9 +30,9 @@ namespace TW.Interaction
 #endif
 		}
 
-		public override Vector3 GetStagePosition(Transform origin, Vector3 target)
+		public override Vector3 GetStagePosition(Transform origin)
 		{
-			return !_stageTransform ? origin.TransformPoint(offset) : _stageTransform.TransformPoint(offset);
+			return !_stageTransform ? origin.TransformPoint(_offset) : _stageTransform.TransformPoint(_offset);
 		}
 	}
 }

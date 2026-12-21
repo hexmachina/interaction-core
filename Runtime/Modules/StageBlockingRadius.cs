@@ -9,21 +9,22 @@ namespace TW.Interaction
 	[System.Serializable]
 	public class StageBlockingRadius : StageBlockingBase
 	{
+		[SerializeField] private Transform _target;
 		[SerializeField] private float radius = 0.2f;
-		public override bool EvaluateStaging(Transform origin, Vector3 target, float distance, out Vector3 output)
+		public override bool EvaluateStaging(Transform origin, float distance, out Vector3 output)
 		{
 			var org = origin.position;
 			var pos = org;
-			pos.y = target.y;
+			pos.y = _target.position.y;
 
-			var heading = target - pos;
+			var heading = _target.position - pos;
 			if (heading.magnitude < radius)
 			{
-				output = target;
+				output = _target.position;
 				return true;
 			}
 
-			output = org + (heading.normalized * radius);
+			output = _target.position - (heading.normalized * radius);
 			var mag = (pos - output).magnitude;
 			if (heading.magnitude < mag)
 			{
@@ -37,28 +38,24 @@ namespace TW.Interaction
 		{
 #if UNITY_EDITOR
 			Handles.color = Color.red;
-			Handles.DrawWireDisc(origin.position, Vector3.up, radius);
+			Handles.DrawWireDisc(_target.position, Vector3.up, radius);
 #endif
 		}
 
-		public override Vector3 GetStagePosition(Transform origin, Vector3 target)
-		{
-			return GetStagingRadiusPoint(origin, target);
-		}
-
-		private Vector3 GetStagingRadiusPoint(Transform origin, Vector3 target)
+		public override Vector3 GetStagePosition(Transform origin)
 		{
 			var pos = origin.position;
-			pos.y = target.y;
-			var heading = target - pos;
+			pos.y = _target.position.y;
+			var heading = _target.position - pos;
 			if (heading.magnitude < radius)
 			{
-				return target;
+				return _target.position;
 			}
 			var staging = pos + (heading.normalized * radius);
 
 			return staging;
 		}
+
 	}
 
 }
