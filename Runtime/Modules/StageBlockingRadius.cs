@@ -9,7 +9,15 @@ namespace TW.Interaction
 	[System.Serializable]
 	public class StageBlockingRadius : StageBlockingBase
 	{
+		public enum RadiusTier
+		{
+			Inside = 0,
+			Upon = 1,
+			Outside = 2
+
+		}
 		[SerializeField] private Transform _target;
+		[SerializeField] private RadiusTier _tier = RadiusTier.Inside;
 		[SerializeField] private float radius = 0.2f;
 		public override bool EvaluateStaging(Transform origin, float distance, out Vector3 output)
 		{
@@ -17,21 +25,39 @@ namespace TW.Interaction
 			var pos = org;
 			pos.y = _target.position.y;
 
-			var heading = _target.position - pos;
-			if (heading.magnitude < radius)
+			var heading = pos - _target.position;
+			output = origin.position;
+
+			switch (_tier)
 			{
-				output = _target.position;
-				return true;
+				case RadiusTier.Inside:
+					if (heading.magnitude < radius)
+					{
+						return true;
+					}
+					output = _target.position + (heading.normalized * (radius - distance));
+
+					break;
+				case RadiusTier.Upon:
+					var diff = radius - heading.magnitude;
+					if (Mathf.Abs(diff) < distance)
+					{
+						return true;
+					}
+					output = _target.position + (heading.normalized * radius);
+					break;
+				case RadiusTier.Outside:
+					if (heading.magnitude > radius)
+					{
+						return true;
+					}
+					output = _target.position + (heading.normalized * (radius + distance));
+					break;
 			}
 
-			output = _target.position - (heading.normalized * radius);
-			var mag = (pos - output).magnitude;
-			if (heading.magnitude < mag)
-			{
-				mag = heading.magnitude;
-			}
-			Debug.DrawRay(pos, heading, Color.red, 2f);
-			return mag > distance;
+			//Debug.DrawRay(pos, heading, Color.red, 2f);
+
+			return false;
 		}
 
 		public override void OnDrawGizmos(Transform origin, Color color)
@@ -62,13 +88,9 @@ namespace TW.Interaction
 			var pos = origin.position;
 			pos.y = _target.position.y;
 			var heading = _target.position - pos;
-			if (heading.magnitude < radius)
-			{
-				return _target.position;
-			}
-			var staging = _target.position - (heading.normalized * radius);
 
-			return staging;
+			return _target.position - (heading.normalized * radius);
+
 		}
 
 	}
