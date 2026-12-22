@@ -39,7 +39,7 @@ namespace TW.Interaction
 
 		public void OnDrawGizmos(Transform origin, Color color)
 		{
-			if (_stageDestination != null)
+			if (_stageDestination == null)
 			{
 				return;
 			}
