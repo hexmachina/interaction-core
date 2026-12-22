@@ -7,11 +7,11 @@ namespace TW.Interaction
 	[Serializable]
 	public class InteractStageInstruction
 	{
+		[SerializeReference, SR] private StageBlockingBase _stageDestination = new StageBlockingNone();
 		[SerializeField] private bool _exactPosition;
-		[SerializeReference, SR] private StageBlockingBase _stageDestination = new StageBlockingRadius();
 
-		[SerializeField, Range(0.01f, 360f)] private float _turnThreshold = 0.15f;
 		[SerializeReference, SR] private StageDirectionBase stageDirection = new DefaultDirection();
+		[SerializeField, Range(0.01f, 360f)] private float _turnThreshold = 0.15f;
 
 		public bool ExactPosition { get => _exactPosition; }
 		public float TurnThreshold { get => _turnThreshold; }
