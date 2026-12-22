@@ -37,7 +37,10 @@ namespace TW.Interaction
 		public override void OnDrawGizmos(Transform origin, Color color)
 		{
 #if UNITY_EDITOR
-
+			if (_target == null)
+			{
+				return;
+			}
 			Handles.color = color;
 			Handles.DrawWireDisc(_target.position, Vector3.up, radius);
 			if (origin == null)
